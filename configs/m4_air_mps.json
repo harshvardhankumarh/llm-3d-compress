@@ -1,0 +1,46 @@
+{
+  "model": {
+    "name_or_path": "Qwen/Qwen2.5-0.5B",
+    "dtype": "float16",
+    "device": "mps"
+  },
+  "calibration": {
+    "dataset": "wikitext",
+    "dataset_config": "wikitext-2-raw-v1",
+    "num_samples": 16,
+    "seq_len": 512
+  },
+  "eval": {
+    "ppl_max_length": 1024,
+    "ppl_stride": 512,
+    "ppl_max_tokens": 32768,
+    "c4_eval": true,
+    "c4_num_docs": 32,
+    "ptb_eval": false,
+    "zeroshot_tasks": [],
+    "fewshot_tasks": [],
+    "prompts_file": "configs/prompts.json",
+    "max_new_tokens": 64,
+    "decode_bench_steps": 16
+  },
+  "methods": [
+    {
+      "name": "My-WeightAutoencoder",
+      "type": "autoencoder",
+      "arch": "1d",
+      "block_size": 64,
+      "latent_dim": 32,
+      "hidden_dim": 256,
+      "tile_h": 8,
+      "tile_w": 8,
+      "latent_dim_2d": 64,
+      "latent_bits": 8,
+      "channels": 8,
+      "epochs": 15,
+      "batch_size": 2048,
+      "max_batches_per_layer": 16,
+      "lr": 0.001
+    }
+  ],
+  "output_dir": "experiments/m4_air_mps"
+}

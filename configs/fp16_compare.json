@@ -1,0 +1,35 @@
+{
+  "model": {
+    "name_or_path": "Qwen/Qwen2.5-0.5B",
+    "dtype": "float16",
+    "device": "mps"
+  },
+  "calibration": {
+    "dataset": "wikitext",
+    "dataset_config": "wikitext-2-raw-v1",
+    "num_samples": 16,
+    "seq_len": 512
+  },
+  "eval": {
+    "ppl_max_length": 1024,
+    "ppl_stride": 512,
+    "ppl_max_tokens": 32768,
+    "c4_eval": false,
+    "ptb_eval": false,
+    "zeroshot_tasks": [],
+    "fewshot_tasks": [],
+    "prompts_file": "configs/prompts.json",
+    "max_new_tokens": 64,
+    "decode_bench_steps": 16
+  },
+  "methods": [
+    {
+      "name": "3D-AE-INT4-g128",
+      "type": "autoencoder",
+      "arch": "3d",
+      "artifact_dir": "artifacts/Qwen__Qwen2.5-0.5B",
+      "lazy_dequant": false
+    }
+  ],
+  "output_dir": "experiments/fp16_compare_qwen0.5b"
+}

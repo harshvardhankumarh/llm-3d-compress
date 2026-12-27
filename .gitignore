@@ -1,0 +1,36 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Native build outputs
+kernels/build/
+build/
+dist/
+*.egg-info/
+*.so
+*.dylib
+
+# Large checkpoints, datasets, and experiment outputs
+artifacts/
+experiments/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.zip
+.env
+
+# Paper drafts & LaTeX build artifacts (keep repo lightweight and code-focused)
+paper/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz

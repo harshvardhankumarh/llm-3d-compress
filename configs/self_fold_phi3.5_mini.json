@@ -1,0 +1,72 @@
+{
+  "model": {
+    "name_or_path": "microsoft/Phi-3.5-mini-instruct",
+    "dtype": "float16",
+    "device": "auto"
+  },
+  "calibration": {
+    "dataset": "wikitext",
+    "dataset_config": "wikitext-2-raw-v1",
+    "num_samples": 16,
+    "seq_len": 512
+  },
+  "eval": {
+    "ppl_max_length": 1024,
+    "ppl_stride": 512,
+    "ppl_max_tokens": 32768,
+    "c4_eval": true,
+    "c4_num_docs": 32,
+    "ptb_eval": false,
+    "zeroshot_tasks": [],
+    "fewshot_tasks": [],
+    "prompts_file": "configs/prompts.json",
+    "max_new_tokens": 64,
+    "decode_bench_steps": 16
+  },
+  "methods": [
+    {
+      "name": "MXFP4-E2M1-g32",
+      "type": "mxfp",
+      "fmt": "e2m1",
+      "group_size": 32,
+      "target_modules": ["qkv_proj", "o_proj", "gate_up_proj", "down_proj"]
+    },
+    {
+      "name": "3D-Fold-d2-auto-INT4-g64",
+      "type": "autoencoder",
+      "arch": "3d_fold",
+      "depth": 2,
+      "fold_axis": "auto",
+      "tile_h": 8,
+      "tile_w": 8,
+      "latent_dim_3d": 128,
+      "latent_bits": 4,
+      "scale_group_size": 64,
+      "use_compander": true,
+      "epochs": 20,
+      "batch_size": 512,
+      "max_batches_per_layer": 32,
+      "lr": 0.002,
+      "target_modules": ["qkv_proj", "o_proj", "gate_up_proj", "down_proj"]
+    },
+    {
+      "name": "3D-Fold-d4-auto-INT4-g64",
+      "type": "autoencoder",
+      "arch": "3d_fold",
+      "depth": 4,
+      "fold_axis": "auto",
+      "tile_h": 8,
+      "tile_w": 8,
+      "latent_dim_3d": 256,
+      "latent_bits": 4,
+      "scale_group_size": 64,
+      "use_compander": true,
+      "epochs": 20,
+      "batch_size": 512,
+      "max_batches_per_layer": 32,
+      "lr": 0.002,
+      "target_modules": ["qkv_proj", "o_proj", "gate_up_proj", "down_proj"]
+    }
+  ],
+  "output_dir": "experiments/self_fold_phi3.5_mini"
+}

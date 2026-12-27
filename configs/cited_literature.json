@@ -1,0 +1,57 @@
+[
+  {
+    "enabled": false,
+    "model": "meta-llama/Llama-2-7b-hf",
+    "name": "GPTQ-W4A16-g128 (Cited)",
+    "citation": "Frantar et al., ICLR 2023",
+    "bpw": 4.25,
+    "seqlen_note": "Verify exact seqlen=2048 non-overlapping vs sliding-window protocol from paper table before enabling.",
+    "wikitext2_ppl": null,
+    "c4_ppl": null,
+    "zeroshot_scores": {}
+  },
+  {
+    "enabled": false,
+    "model": "meta-llama/Llama-2-7b-hf",
+    "name": "AWQ-W4A16-g128 (Cited)",
+    "citation": "Lin et al., MLSys 2024",
+    "bpw": 4.25,
+    "seqlen_note": "Verify exact seqlen=2048 protocol from paper table before enabling.",
+    "wikitext2_ppl": null,
+    "c4_ppl": null,
+    "zeroshot_scores": {}
+  },
+  {
+    "enabled": false,
+    "model": "meta-llama/Llama-2-7b-hf",
+    "name": "QuIP#-W2A16 (Cited)",
+    "citation": "Tseng et al., ICML 2024",
+    "bpw": 2.0,
+    "seqlen_note": "Verify exact FT vs non-FT row and seqlen=4096/2048 from QuIP# paper before enabling.",
+    "wikitext2_ppl": null,
+    "c4_ppl": null,
+    "zeroshot_scores": {}
+  },
+  {
+    "enabled": false,
+    "model": "meta-llama/Llama-2-7b-hf",
+    "name": "AQLM-2x8 (Cited)",
+    "citation": "Egiazarian et al., ICML 2024",
+    "bpw": 2.0,
+    "seqlen_note": "Verify exact codebook (2x8 vs 1x16) and seqlen=4096/2048 from AQLM paper before enabling.",
+    "wikitext2_ppl": null,
+    "c4_ppl": null,
+    "zeroshot_scores": {}
+  },
+  {
+    "enabled": false,
+    "model": "meta-llama/Llama-3-8B",
+    "name": "QuaRot / SpinQuant (Cited)",
+    "citation": "Ashkboos et al., NeurIPS 2024 / Liu et al., ICLR 2025",
+    "bpw": 4.0,
+    "seqlen_note": "Verify exact W4A16 vs W4A4 setting and lm-eval version before enabling.",
+    "wikitext2_ppl": null,
+    "c4_ppl": null,
+    "zeroshot_scores": {}
+  }
+]

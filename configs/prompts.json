@@ -1,0 +1,22 @@
+[
+  {
+    "id": "reasoning_01",
+    "category": "reasoning",
+    "prompt": "A train leaves Station A at 60 km/h. Two hours later, a second train leaves Station A on the same track at 90 km/h. How many hours after the second train leaves will it catch up to the first train? Show step-by-step reasoning."
+  },
+  {
+    "id": "coding_01",
+    "category": "coding",
+    "prompt": "Write a concise Python function `binary_search(nums, target)` that returns the index of `target` or -1 if not found."
+  },
+  {
+    "id": "json_01",
+    "category": "structured_output",
+    "prompt": "Return valid JSON with keys `model`, `bits`, and `target_hardware` for a 4-bit quantized model running on Jetson Nano."
+  },
+  {
+    "id": "summary_01",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences why weight-only quantization improves LLM decoding speed on memory-bandwidth-bound edge devices."
+  }
+]

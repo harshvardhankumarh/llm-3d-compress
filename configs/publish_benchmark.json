@@ -1,0 +1,82 @@
+{
+  "model": {
+    "name_or_path": "meta-llama/Llama-2-7b-hf",
+    "dtype": "float16",
+    "device": "auto"
+  },
+  "calibration": {
+    "dataset": "wikitext",
+    "dataset_config": "wikitext-2-raw-v1",
+    "num_samples": 128,
+    "seq_len": 2048
+  },
+  "eval": {
+    "ppl_max_length": 2048,
+    "ppl_stride": 2048,
+    "c4_eval": true,
+    "c4_num_docs": 128,
+    "ptb_eval": true,
+    "zeroshot_tasks": ["arc_easy", "arc_challenge", "hellaswag", "winogrande", "piqa"],
+    "fewshot_tasks": [
+      {"task": "mmlu", "num_fewshot": 5},
+      {"task": "gsm8k", "num_fewshot": 5}
+    ],
+    "zeroshot_batch_size": 4,
+    "zeroshot_limit": null,
+    "prompts_file": "configs/prompts.json",
+    "max_new_tokens": 128,
+    "decode_bench_steps": 16
+  },
+  "cited_results_file": "configs/cited_literature.json",
+  "methods": [
+    {
+      "name": "GroupRTN-INT8-g128",
+      "type": "rtn",
+      "bits": 8,
+      "group_size": 128
+    },
+    {
+      "name": "GroupRTN-INT4-g128",
+      "type": "rtn",
+      "bits": 4,
+      "group_size": 128
+    },
+    {
+      "name": "AWQ-Style-INT4-g128",
+      "type": "awq_style",
+      "bits": 4,
+      "group_size": 128
+    },
+    {
+      "name": "GPTQ-Style-INT4-g128",
+      "type": "gptq_style",
+      "bits": 4,
+      "group_size": 128
+    },
+    {
+      "name": "QuaRot-Hadamard-INT4-g64",
+      "type": "hadamard_rtn",
+      "bits": 4,
+      "group_size": 64
+    },
+    {
+      "name": "AQLM-Style-VQ-2x8",
+      "type": "vq_ae",
+      "block_size": 8,
+      "num_stages": 2,
+      "codebook_size": 256,
+      "kmeans_iters": 15
+    },
+    {
+      "name": "My-WeightAutoencoder",
+      "type": "autoencoder",
+      "block_size": 128,
+      "latent_dim": 32,
+      "hidden_dim": 128,
+      "epochs": 3,
+      "batch_size": 4096,
+      "lr": 0.003
+    }
+  ],
+  "output_dir": "experiments/publish_llama2_7b"
+}
